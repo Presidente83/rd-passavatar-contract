@@ -21,22 +21,15 @@ contract message. Proposal #12238 is rejected and remains separate.
 
 ## Governance message
 
-The final proposal message must use the exact base64 bytes of
-`rd_passavatar.wasm` from the release artifact. The chain-specific structure is:
+The complete exact JSON payload, including the 410,336-character base64
+`wasm_byte_code`, is published in `release/PROPOSAL-MSG.json`. It contains:
 
-```json
-{
-  "@type": "/cosmwasm.wasm.v1.MsgStoreCode",
-  "sender": "terra10d07y265gmmuvt4z0w9aw880jnsr700juxf95n",
-  "wasm_byte_code": "<base64 of the exact release Wasm>",
-  "instantiate_permission": {
-    "permission": "AnyOfAddresses",
-    "addresses": [
-      "terra1nv0g2ap3fmll0m29f8fqr8q5pz4hejjrkjne0j"
-    ]
-  }
-}
-```
+- `@type`: `/cosmwasm.wasm.v1.MsgStoreCode`;
+- governance sender: `terra10d07y265gmmuvt4z0w9aw880jnsr700juxf95n`;
+- the Wasm whose SHA-256 is
+  `b8b155fd0424d90fab8b255e47e5c01d27dbaf2edc4a5a7cfc1e0bd161ca6df6`;
+- `instantiate_permission: AnyOfAddresses` naming
+  `terra1nv0g2ap3fmll0m29f8fqr8q5pz4hejjrkjne0j`.
 
 Before signing, verify the Wasm checksum, the governance sender, the
 instantiator address and the live chain parameters. After the proposal passes,
