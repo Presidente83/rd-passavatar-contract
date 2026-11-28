@@ -24,8 +24,9 @@ the **path-normalization alternative**, not a claim to use the standard
 cosmwasm/optimizer image. Do not compare an optimizer-produced binary against
 this native recipe's hash.
 
-The parser-fix candidate commit is
-`0d14b00dfb613c62b419d5e7102f3a232a29ae26` and its Wasm SHA-256 is
+The verified parser-fix candidate commit is
+`89f5431e78e4f4830675a7f454790392d6ee3fc1` (tag
+`review-89f5431e78e4`) and its Wasm SHA-256 is
 `b8b155fd0424d90fab8b255e47e5c01d27dbaf2edc4a5a7cfc1e0bd161ca6df6`.
 This checksum was reproduced byte-for-byte on Ubuntu 22.04 and Ubuntu 24.04;
 that automated agreement does not replace independent third-party review.
@@ -77,6 +78,12 @@ any instantiation transaction. The exact instantiation message is:
 ```
 
 After instantiation, query `contract_info` and confirm that `admin` is empty.
-The proposal must state that the Wasm is unaudited and must use governance-only
-`MsgStoreCode`; it must not instantiate the contract or assign a migration
-administrator.
+The intended instantiator is the Founder NFT000 wallet
+`terra1nv0g2ap3fmll0m29f8fqr8q5pz4hejjrkjne0j`; the address must be rechecked
+against the live chain before signing. The governance proposal must use
+`AnyOfAddresses` with that address, state that the Wasm is unaudited, and use
+governance-only `MsgStoreCode`. It must not instantiate the contract, transfer
+funds, change upload permissions, or assign a migration administrator.
+
+The exact deployment and proposal text are recorded in
+`release/PROPOSAL-DRAFT.md`.

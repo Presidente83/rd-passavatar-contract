@@ -16,9 +16,10 @@ mainnet-approved.
   temporary Cargo target directory.
 - The build fails if runner, home, temporary or workspace paths remain embedded
   in the Wasm.
-- Verified parser-fix candidate commit: `0d14b00dfb613c62b419d5e7102f3a232a29ae26`.
+- Verified parser-fix candidate commit: `89f5431e78e4f4830675a7f454790392d6ee3fc1`.
+- Verified review tag: `review-89f5431e78e4`.
 - Verified Wasm SHA-256: `b8b155fd0424d90fab8b255e47e5c01d27dbaf2edc4a5a7cfc1e0bd161ca6df6`.
-- GitHub Actions run: https://github.com/Presidente83/rd-passavatar-contract/actions/runs/46166761902
+- GitHub Actions run: https://github.com/Presidente83/rd-passavatar-contract/actions/runs/46167184651
 - Read `docs/SECURITY-AND-AUTHORITY.md` for the complete Base-only trust model.
 - CI compares actual Wasm bytes from separate runners with separate paths.
   This is automated reproduction, **not independent third-party verification**.
@@ -38,6 +39,9 @@ claim path still compares the returned owner with the transaction sender.
 The intended Founding Pass contract for deployment review is
 `terra1ry5cu262ehyptdkyedx42uj6l3agd2yljenjjmmnnauuqp4mvlesa8jzrp`, subject to
 live-chain confirmation immediately before any instantiate transaction. The
-instantiate payload must contain only that address and the fixed image hash;
-`contract_info.admin` must be empty after instantiation. The new proposal must
-remain governance-only `MsgStoreCode`, unaudited, and separate from #12238.
+instantiate payload must contain only that address and the fixed image hash.
+The intended instantiator is
+`terra1nv0g2ap3fmll0m29f8fqr8q5pz4hejjrkjne0j`; the new proposal must use
+`AnyOfAddresses` with that address and state that `contract_info.admin` must be
+empty after instantiation. The new proposal must remain governance-only
+`MsgStoreCode`, unaudited, and separate from #12238.

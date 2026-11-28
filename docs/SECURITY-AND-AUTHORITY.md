@@ -46,6 +46,10 @@ deployment input to verify against the live chain, not an address embedded in
 the Wasm. The exact instantiate payload also includes the fixed image hash
 `f219c7ca963c30f626bbbd180f1673dc126e6a0a65438c275fec891048434318`.
 After deployment, `contract_info.admin` must be queried and confirmed empty.
+The governance `MsgStoreCode` should set `instantiate_permission` to
+`AnyOfAddresses` with the intended instantiator
+`terra1nv0g2ap3fmll0m29f8fqr8q5pz4hejjrkjne0j`; this address must be verified
+against the live chain before signing.
 
 ## External dependency
 
